@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfileForge - AI-Powered Portfolio & Resume Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="{ mobileMenuOpen: false }" class="bg-slate-900">
+
+    <!-- Header -->
+    <header class="bg-slate-900/50 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-bold text-white flex items-center gap-2">
+                <i class="fas fa-hammer text-purple-400"></i> ProfileForge
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-slate-300 hover:text-purple-400 font-medium transition duration-300">Features</a>
+                <a href="#process" class="text-slate-300 hover:text-purple-400 font-medium transition duration-300">How It Works</a>
+                <a href="#testimonials" class="text-slate-300 hover:text-purple-400 font-medium transition duration-300">Testimonials</a>
+                <a href="login.html" class="text-slate-300 hover:text-white font-medium transition">Log In</a>
+                <a href="login.html" class="primary-btn">Get Started Free</a>
+            </div>
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-slate-300">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-cloak @click.away="mobileMenuOpen = false" class="md:hidden bg-slate-800 shadow-lg absolute top-full left-0 w-full">
+            <a href="#features" @click="mobileMenuOpen = false" class="block px-6 py-3 text-slate-300 hover:bg-slate-700">Features</a>
+            <a href="#process" @click="mobileMenuOpen = false" class="block px-6 py-3 text-slate-300 hover:bg-slate-700">How It Works</a>
+            <a href="#testimonials" @click="mobileMenuOpen = false" class="block px-6 py-3 text-slate-300 hover:bg-slate-700">Testimonials</a>
+            <a href="login.html" class="block px-6 py-3 text-slate-300 hover:bg-slate-700">Log In</a>
+            <a href="login.html" class="block px-6 py-3 text-purple-400 font-bold hover:bg-slate-700">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero-section text-white overflow-hidden">
+        <div class="container mx-auto px-6 pt-24 pb-32 text-center relative z-10">
+            <div class="hero-bg-glow"></div>
+            <h1 class="text-5xl md:text-7xl font-heading font-bold mb-4 fade-in-up bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">Forge Your Professional Legacy</h1>
+            <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto text-slate-300 fade-in-up" style="animation-delay: 0.2s;">The AI-powered builder that crafts stunning portfolios and job-winning resumes in minutes. Your career, perfectly forged.</p>
+            <div class="flex justify-center items-center gap-4 fade-in-up" style="animation-delay: 0.4s;">
+                <a href="login.html" class="primary-btn text-lg py-4 px-10">
+                    Start Forging <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <!-- How it Works Section -->
+    <section id="process" class="py-24 bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-white">Get Noticed in 3 Simple Steps</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">From sign-up to standout in minutes.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12 text-center text-white relative">
+                <!-- Connecting line -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-700">
+                    <div class="absolute top-1/2 left-1/2 w-2/3 h-0.5 bg-gradient-to-r from-purple-500 to-orange-500 transform -translate-x-1/2 -translate-y-1/2"></div>
+                </div>
+
+                <div class="relative z-10">
+                    <div class="process-step-icon bg-purple-500/10 border-2 border-purple-500 text-purple-400"><i class="fas fa-pencil-alt"></i></div>
+                    <h3 class="mt-6 text-2xl font-bold font-heading">1. Add Your Details</h3>
+                    <p class="text-slate-400 mt-2">Easily input your education, experience, and projects. Use our AI to enhance your descriptions instantly.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="process-step-icon bg-orange-500/10 border-2 border-orange-500 text-orange-400"><i class="fas fa-robot"></i></div>
+                    <h3 class="mt-6 text-2xl font-bold font-heading">2. Analyze & Refine</h3>
+                    <p class="text-slate-400 mt-2">Get an AI-powered ATS score and detailed feedback on your resume against any job description.</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="process-step-icon bg-teal-500/10 border-2 border-teal-500 text-teal-400"><i class="fas fa-share-square"></i></div>
+                    <h3 class="mt-6 text-2xl font-bold font-heading">3. Share & Impress</h3>
+                    <p class="text-slate-400 mt-2">Download your polished resume as a PDF or share your beautiful, interactive online portfolio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-slate-800/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-white">The Ultimate Toolkit for Your Career</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">From AI-driven insights to pixel-perfect designs, we've got you covered.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="feature-card glass-card p-8 rounded-2xl text-center transition-all duration-300">
+                    <div class="text-5xl text-purple-400 mb-4"><i class="fas fa-magic"></i></div>
+                    <h3 class="text-2xl font-bold font-heading text-white mb-2">✨ AI Content Smith</h3>
+                    <p class="text-slate-400">Our AI polishes your bio, experience, and project descriptions to be professional and impactful.</p>
+                </div>
+                <div class="feature-card glass-card p-8 rounded-2xl text-center transition-all duration-300">
+                    <div class="text-5xl text-orange-400 mb-4"><i class="fas fa-search-dollar"></i></div>
+                    <h3 class="text-2xl font-bold font-heading text-white mb-2">Advanced ATS Analyzer</h3>
+                    <p class="text-slate-400">Get a detailed breakdown of your resume's match score, keyword density, and actionable feedback.</p>
+                </div>
+                <div class="feature-card glass-card p-8 rounded-2xl text-center transition-all duration-300">
+                    <div class="text-5xl text-teal-400 mb-4"><i class="fas fa-link"></i></div>
+                    <h3 class="text-2xl font-bold font-heading text-white mb-2">Shareable Public Profile</h3>
+                    <p class="text-slate-400">Generate a beautiful, shareable, and SEO-friendly public portfolio with a unique URL.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-white">Loved by Professionals Worldwide</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Don't just take our word for it. See what our users are saying.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="glass-card p-8 rounded-2xl">
+                    <p class="text-slate-300 mb-6">"ProfileForge transformed my job hunt. The AI bio writer was a game-changer, and I landed my dream job in weeks!"</p>
+                    <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-white">Sarah J.</p>
+                            <p class="text-sm text-slate-400">Software Engineer at TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <p class="text-slate-300 mb-6">"As a freelancer, my portfolio is everything. This tool made it so easy to create a stunning, professional site that wows my clients."</p>
+                     <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/150?u=a04258114e29026702d" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-white">Mike R.</p>
+                            <p class="text-sm text-slate-400">Freelance UX Designer</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="glass-card p-8 rounded-2xl">
+                    <p class="text-slate-300 mb-6">"The resume analyzer is pure magic. It helped me tailor my resume for each application and I saw a huge increase in callbacks."</p>
+                     <div class="flex items-center">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026707d" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-white">Chen W.</p>
+                            <p class="text-sm text-slate-400">Data Scientist at Innovate Inc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="text-white">
+        <div class="container mx-auto px-6 py-20 text-center">
+            <h2 class="text-4xl font-heading font-bold mb-4">Stop Applying. Start Getting Noticed.</h2>
+            <p class="text-xl mb-8 text-slate-300">Build a portfolio that does the talking for you.</p>
+            <a href="login.html" class="primary-btn text-lg py-4 px-10">Forge Your Profile Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-github text-xl"></i></a>
+                <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+            <p>&copy; 2025 ProfileForge. A new chapter in your professional journey.</p>
+             <div class="mt-4 text-sm">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <span class="mx-2">|</span>
+                <a href="#" class="hover:underline">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
